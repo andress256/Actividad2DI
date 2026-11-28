@@ -73,12 +73,27 @@ export class PackageService {
   readonly packages = this._packages.asReadonly();
 
   /** Número de paquetes pendientes de inspección. */
-  readonly pendingCount = computed(() => this._packages().filter((p) => p.status === 'IN_TRANSIT').length);
+  readonly pendingCount = computed(() => this.countByStatus('IN_TRANSIT'));
+
+  /** Número de paquetes ya inspeccionados. */
+  readonly inspectedCount = computed(() => this.countByStatus('INSPECTED'));
+
+  /** Número de paquetes rechazados. */
+  readonly rejectedCount = computed(() => this.countByStatus('REJECTED'));
 
   /** Cambia el estado de un paquete sin mutar el array ni el objeto original. */
   updateStatus(id: string, newStatus: PackageStatus): void {
     this._packages.update((list) =>
       list.map((p) => (p.id === id ? { ...p, status: newStatus, timestamp: new Date() } : p)),
     );
+  }
+
+  /** Devuelve un paquete a una versión anterior completa (estado y hora). Se usa para «Deshacer». */
+  restore(previous: WarehousePackage): void {
+    this._packages.update((list) => list.map((p) => (p.id === previous.id ? previous : p)));
+  }
+
+  private countByStatus(status: PackageStatus): number {
+    return this._packages().filter((p) => p.status === status).length;
   }
 }

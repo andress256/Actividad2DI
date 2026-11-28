@@ -35,4 +35,16 @@ describe('PackageService', () => {
     service.updateStatus(target.id, 'REJECTED');
     expect(service.pendingCount()).toBe(pending - 1);
   });
+
+  it('cuenta los paquetes de cada estado y la suma es el total', () => {
+    const total = service.pendingCount() + service.inspectedCount() + service.rejectedCount();
+    expect(total).toBe(service.packages().length);
+  });
+
+  it('restore() deshace un cambio devolviendo el paquete original', () => {
+    const original = service.packages().find((p) => p.status === 'IN_TRANSIT')!;
+    service.updateStatus(original.id, 'REJECTED');
+    service.restore(original);
+    expect(service.packages().find((p) => p.id === original.id)).toBe(original);
+  });
 });

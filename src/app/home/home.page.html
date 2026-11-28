@@ -28,10 +28,20 @@
 
 <ion-content>
   <div class="queue">
-    <p class="summary">
-      <span class="summary-label">Pendientes de inspección:</span>
-      <strong class="summary-figure num">{{ pendingCount() }}</strong>
-    </p>
+    <dl class="stats" aria-label="Resumen de la cinta">
+      <div class="stat stat-pending">
+        <dt>Pendientes de inspección</dt>
+        <dd class="num">{{ pendingCount() }}</dd>
+      </div>
+      <div class="stat stat-inspected">
+        <dt>Inspeccionados</dt>
+        <dd class="num">{{ inspectedCount() }}</dd>
+      </div>
+      <div class="stat stat-rejected">
+        <dt>Rechazados</dt>
+        <dd class="num">{{ rejectedCount() }}</dd>
+      </div>
+    </dl>
 
     <ion-list class="packages" lines="none">
       @for (pkg of filteredPackages(); track pkg.id) {

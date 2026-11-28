@@ -1,5 +1,3 @@
-﻿/* Sello de diseño Hallmark: ver la cabecera de src/theme/base.css */
-
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
@@ -19,7 +17,7 @@
 /* Tema oscuro fijo: operarios en almacén de baja luminosidad */
 @import "@ionic/angular/css/palettes/dark.always.css";
 
-/* Sistema de diseño (Hallmark): src/theme/tokens.css y src/theme/base.css se cargan desde angular.json */
+/* Sistema de diseño: src/theme/tokens.css y src/theme/base.css se cargan desde angular.json */
 
 /*
  * Puente Ionic ← tokens: los componentes de Ionic leen sus variables --ion-* de aquí,
@@ -61,4 +59,13 @@
 /* El popover del filtro de prioridad hereda la superficie elevada */
 ion-popover {
   --background: var(--color-paper-2);
+}
+
+/* Aviso de cambio de estado con «Deshacer» (retroalimentación inmediata) */
+ion-toast.status-toast {
+  --background: var(--color-paper-3);
+  --color: var(--color-ink);
+  --button-color: var(--color-accent);
+  --border-radius: var(--radius-control);
+  --max-width: var(--container);
 }

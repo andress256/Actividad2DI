@@ -1,5 +1,7 @@
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
+import type { ToastButton, ToastOptions } from '@ionic/angular';
+import { ToastController } from '@ionic/angular';
 
 import { HomePage } from './home.page';
 
@@ -34,5 +36,36 @@ describe('HomePage', () => {
     const first = component.filteredPackages()[0];
     component.onStatusChange({ id: first.id, newStatus: 'REJECTED' });
     expect(component.filteredPackages()[0].status).toBe('REJECTED');
+  });
+});
+
+describe('HomePage · aviso con «Deshacer»', () => {
+  it('muestra el aviso y «Deshacer» devuelve el paquete a su estado anterior', async () => {
+    let options: ToastOptions | undefined;
+    const fakeToast = { present: () => Promise.resolve(), dismiss: () => Promise.resolve(true) };
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: ToastController,
+          useValue: {
+            create: (opts: ToastOptions) => {
+              options = opts;
+              return Promise.resolve(fakeToast);
+            },
+          },
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(HomePage);
+    const page = fixture.componentInstance;
+    const pkg = page.filteredPackages().find((p) => p.status === 'IN_TRANSIT')!;
+
+    page.onStatusChange({ id: pkg.id, newStatus: 'INSPECTED' });
+    await fixture.whenStable();
+
+    expect(options?.message).toBe(`${pkg.trackingCode} marcado como inspeccionado.`);
+    const undo = options?.buttons?.[0] as ToastButton;
+    await undo.handler?.();
+    expect(page.filteredPackages().find((p) => p.id === pkg.id)).toBe(pkg);
   });
 });
