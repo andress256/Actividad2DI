@@ -1,21 +1,51 @@
-<ion-header [translucent]="true">
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>LogiTrack Express</ion-title>
+    <ion-select
+      slot="end"
+      class="priority-select"
+      interface="popover"
+      [value]="priorityFilter()"
+      (ionChange)="onPriorityChange($event.detail.value)"
+    >
+      <ion-select-option value="ALL">Todas</ion-select-option>
+      <ion-select-option value="CRITICAL">Crítica</ion-select-option>
+      <ion-select-option value="STANDARD">Estándar</ion-select-option>
+      <ion-select-option value="LOW">Baja</ion-select-option>
+    </ion-select>
+  </ion-toolbar>
   <ion-toolbar>
-    <ion-title> Blank </ion-title>
+    <ion-searchbar placeholder="Buscar LTK-XXXX-ES" (ionInput)="onSearch($event)"></ion-searchbar>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <p class="summary">
+    Pendientes de inspección: <strong>{{ pendingCount() }}</strong>
+  </p>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
-  </div>
+  <ion-list>
+    @for (pkg of filteredPackages(); track pkg.id) {
+      <ion-item-sliding #sliding>
+        <ion-item lines="full">
+          <app-package-card [pkg]="pkg" (statusChange)="onStatusChange($event)" />
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="medium" (click)="resetStatus(pkg.id, sliding)">Reiniciar</ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    } @empty {
+      <ion-item lines="none">
+        <ion-label class="ion-text-center">
+          @if (searchTerm) {
+            <p>No hay paquetes que coincidan con «{{ searchTerm }}».</p>
+          } @else {
+            <p>No hay paquetes para esta prioridad.</p>
+          }
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+
+  <ion-note class="hint">Desliza un paquete a la izquierda para devolverlo a «En tránsito».</ion-note>
 </ion-content>
