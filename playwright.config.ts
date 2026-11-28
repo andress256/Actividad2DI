@@ -15,7 +15,8 @@ export default defineConfig({
   projects: [
     {
       name: 'Mobile Chrome',
-      use: { ...devices['Pixel 7'] },
+      // En local usa el Chrome instalado; en CI, el Chromium que instala Playwright.
+      use: { ...devices['Pixel 7'], channel: process.env.CI ? undefined : 'chrome' },
     },
   ],
   webServer: {

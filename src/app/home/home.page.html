@@ -26,28 +26,30 @@
 </ion-header>
 
 <ion-content>
-  <p class="summary">Pendientes de inspección: <strong>{{ pendingCount() }}</strong></p>
+  <p class="summary">
+    Pendientes de inspección: <strong>{{ pendingCount() }}</strong>
+  </p>
 
   <ion-list>
     @for (pkg of filteredPackages(); track pkg.id) {
-    <ion-item-sliding #sliding>
-      <ion-item lines="full">
-        <app-package-card [pkg]="pkg" (statusChange)="onStatusChange($event)" />
-      </ion-item>
-      <ion-item-options side="end">
-        <ion-item-option color="medium" (click)="resetStatus(pkg.id, sliding)">Reiniciar</ion-item-option>
-      </ion-item-options>
-    </ion-item-sliding>
+      <ion-item-sliding #sliding>
+        <ion-item lines="full">
+          <app-package-card [pkg]="pkg" (statusChange)="onStatusChange($event)" />
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="medium" (click)="resetStatus(pkg.id, sliding)">Reiniciar</ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
     } @empty {
-    <ion-item lines="none">
-      <ion-label class="ion-text-center">
-        @if (searchTerm()) {
-        <p>No hay paquetes que coincidan con «{{ searchTerm() }}».</p>
-        } @else {
-        <p>No hay paquetes para esta prioridad.</p>
-        }
-      </ion-label>
-    </ion-item>
+      <ion-item lines="none">
+        <ion-label class="ion-text-center">
+          @if (searchTerm()) {
+            <p>No hay paquetes que coincidan con «{{ searchTerm() }}».</p>
+          } @else {
+            <p>No hay paquetes para esta prioridad.</p>
+          }
+        </ion-label>
+      </ion-item>
     }
   </ion-list>
 
