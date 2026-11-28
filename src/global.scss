@@ -69,3 +69,8 @@ ion-toast.status-toast {
   --border-radius: var(--radius-control);
   --max-width: var(--container);
 }
+
+ion-toast.status-toast::part(button) {
+  text-transform: none;
+  font-weight: 600;
+}
