@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import type { SearchbarCustomEvent } from '@ionic/angular';
 import {
   IonContent,
   IonHeader,
@@ -17,7 +18,7 @@ import {
 } from '@ionic/angular';
 
 import { PackageCardComponent } from '../components/package-card/package-card.component';
-import { PackageStatusChange, PriorityFilter, WarehousePackage } from '../models/package.model';
+import type { PackageStatusChange, PriorityFilter, WarehousePackage } from '../models/package.model';
 import { PackageService } from '../services/package.service';
 
 @Component({
@@ -47,23 +48,29 @@ export class HomePage {
 
   readonly pendingCount = this.packageService.pendingCount;
   readonly priorityFilter = signal<PriorityFilter>('ALL');
-  searchTerm = '';
+  readonly searchTerm = signal('');
 
-  onSearch(event: Event): void {
-    const value = (event.target as HTMLIonSearchbarElement).value;
-    this.searchTerm = (value ?? '').trim().toUpperCase();
+  /**
+   * Lista visible. computed() memoriza el resultado y solo se recalcula cuando cambia
+   * alguna de sus dependencias (paquetes, prioridad o término). No hay suscripciones
+   * manuales, así que no hay nada que cancelar al destruir la página.
+   */
+  readonly filteredPackages = computed<readonly WarehousePackage[]>(() => {
+    const priority = this.priorityFilter();
+    const term = this.searchTerm();
+    return this.packageService
+      .packages()
+      .filter((p) => priority === 'ALL' || p.priority === priority)
+      .filter((p) => p.trackingCode.includes(term));
+  });
+
+  /** El debounce lo aplica ion-searchbar ([debounce]="300"): ionInput llega ya espaciado. */
+  onSearch(event: SearchbarCustomEvent): void {
+    this.searchTerm.set((event.detail.value ?? '').trim().toUpperCase());
   }
 
   onPriorityChange(value: PriorityFilter): void {
     this.priorityFilter.set(value);
-  }
-
-  filteredPackages(): readonly WarehousePackage[] {
-    const priority = this.priorityFilter();
-    return this.packageService
-      .packages()
-      .filter((p) => priority === 'ALL' || p.priority === priority)
-      .filter((p) => p.trackingCode.includes(this.searchTerm));
   }
 
   onStatusChange(change: PackageStatusChange): void {

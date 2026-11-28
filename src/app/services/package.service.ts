@@ -1,6 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
 
-import { PackageStatus, WarehousePackage } from '../models/package.model';
+import type { PackageStatus, WarehousePackage } from '../models/package.model';
 
 /** Datos simulados de la cinta transportadora (estado inicial). */
 const MOCK_PACKAGES: readonly WarehousePackage[] = [
@@ -73,9 +73,7 @@ export class PackageService {
   readonly packages = this._packages.asReadonly();
 
   /** Número de paquetes pendientes de inspección. */
-  readonly pendingCount = computed(
-    () => this._packages().filter((p) => p.status === 'IN_TRANSIT').length,
-  );
+  readonly pendingCount = computed(() => this._packages().filter((p) => p.status === 'IN_TRANSIT').length);
 
   /** Cambia el estado de un paquete sin mutar el array ni el objeto original. */
   updateStatus(id: string, newStatus: PackageStatus): void {

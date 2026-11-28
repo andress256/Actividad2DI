@@ -4,7 +4,7 @@ import { IonBadge, IonButton, IonIcon, IonLabel } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkCircleOutline, closeCircleOutline } from 'ionicons/icons';
 
-import { PackageStatus, PackageStatusChange, WarehousePackage } from '../../models/package.model';
+import type { PackageStatus, PackageStatusChange, WarehousePackage } from '../../models/package.model';
 
 /**
  * Tarjeta de presentación de un paquete (componente "tonto"/presentacional).
