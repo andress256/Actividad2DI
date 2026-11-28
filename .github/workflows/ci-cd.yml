@@ -1,0 +1,98 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 1) Integración continua: calidad + pruebas + build
+  ci:
+    name: Lint, tests y build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint (ESLint + Prettier)
+        run: npm run lint
+
+      - name: Tests unitarios (Vitest)
+        run: npm run test:unit
+
+      - name: Build de producción
+        run: npm run build
+
+      - name: Tests e2e (Playwright, Pixel 7)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: www
+          path: www
+          retention-days: 7
+
+  # 2) Entrega continua en local/emulado: imagen Docker + S3 en LocalStack
+  docker-localstack:
+    name: Docker + despliegue en AWS emulado (LocalStack)
+    needs: ci
+    runs-on: ubuntu-latest
+    services:
+      localstack:
+        image: localstack/localstack:4.12
+        ports:
+          - 4566:4566
+        env:
+          SERVICES: s3
+        options: >-
+          --health-cmd "curl -sf http://localhost:4566/_localstack/health"
+          --health-interval 5s --health-retries 20
+    env:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: eu-west-1
+      AWS_ENDPOINT_URL: http://localhost:4566
+      S3_BUCKET: logitrack-express
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: www
+          path: www
+
+      - name: Build de la imagen Docker (Nginx)
+        run: docker build --target web -t logitrack-express:${{ github.sha }} .
+
+      - name: Smoke test del contenedor
+        run: |
+          docker run -d --name web -p 8080:80 logitrack-express:${{ github.sha }}
+          sleep 3
+          curl -sf http://localhost:8080/home | grep -q "LogiTrack Express"
+          echo "Contenedor OK"
+
+      - name: Despliegue en S3 (LocalStack)
+        run: SRC_DIR=www sh docker/deploy-s3.sh
+
+      - name: Verificación del sitio estático en S3
+        run: |
+          curl -sf -H "Host: logitrack-express.s3-website.localhost.localstack.cloud" \
+            http://localhost:4566/ | grep -q "LogiTrack Express"
+          echo "Sitio S3 OK"
+
+  # 3) El despliegue a producción lo hace Vercel desde su integración con GitHub
+  #    (cada push a main que pasa este pipeline genera un deploy nuevo).
