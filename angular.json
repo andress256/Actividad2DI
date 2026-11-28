@@ -33,7 +33,7 @@
                 "output": "assets"
               }
             ],
-            "styles": ["src/global.scss", "src/theme/variables.scss"],
+            "styles": ["src/global.scss", "src/theme/variables.scss", "src/theme/tokens.css", "src/theme/base.css"],
             "scripts": [],
             "browser": "src/main.ts"
           },

@@ -4,7 +4,14 @@ import { IonBadge, IonButton, IonIcon, IonLabel } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkCircleOutline, closeCircleOutline } from 'ionicons/icons';
 
-import type { PackageStatus, PackageStatusChange, WarehousePackage } from '../../models/package.model';
+import type { PackagePriority, PackageStatus, PackageStatusChange, WarehousePackage } from '../../models/package.model';
+
+/** Etiquetas en castellano, las mismas que usa el filtro de prioridad de la barra superior. */
+const PRIORITY_LABELS: Readonly<Record<PackagePriority, string>> = {
+  CRITICAL: 'Crítica',
+  STANDARD: 'Estándar',
+  LOW: 'Baja',
+};
 
 /**
  * Tarjeta de presentación de un paquete (componente "tonto"/presentacional).
@@ -24,6 +31,9 @@ export class PackageCardComponent {
 
   /** Notifica al contenedor el nuevo estado elegido por el operario. */
   @Output() readonly statusChange = new EventEmitter<PackageStatusChange>();
+
+  /** Texto visible de cada prioridad (solo presentación). */
+  protected readonly priorityLabels = PRIORITY_LABELS;
 
   constructor() {
     addIcons({ checkmarkCircleOutline, closeCircleOutline });

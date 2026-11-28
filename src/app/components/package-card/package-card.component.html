@@ -1,23 +1,26 @@
 @let p = pkg();
-<div class="card" [class]="'card status-' + p.status.toLowerCase()">
+<div [class]="'card status-' + p.status.toLowerCase()">
   <ion-label class="info">
-    <h2 class="code">{{ p.trackingCode }}</h2>
-    <p>{{ p.destinationHub }} · {{ p.weightKg | number: '1.1-1' }} kg</p>
-    <p class="time">{{ p.timestamp | date: 'HH:mm' }}</p>
+    <h2 class="code num">{{ p.trackingCode }}</h2>
+    <p class="hub">{{ p.destinationHub }}</p>
+    <p class="meta num">
+      <span>{{ p.weightKg | number: '1.1-1' }} kg</span>
+      <time [attr.datetime]="p.timestamp.toISOString()">{{ p.timestamp | date: 'HH:mm' }}</time>
+    </p>
   </ion-label>
 
   <div class="badges">
-    <ion-badge [class]="'priority priority-' + p.priority.toLowerCase()">{{ p.priority }}</ion-badge>
-    <ion-badge [color]="p.status === 'INSPECTED' ? 'success' : p.status === 'REJECTED' ? 'danger' : 'medium'">
-      {{ p.status }}
-    </ion-badge>
+    <ion-badge [class]="'pill priority priority-' + p.priority.toLowerCase()">{{
+      priorityLabels[p.priority]
+    }}</ion-badge>
+    <ion-badge [class]="'pill state state-' + p.status.toLowerCase()">{{ p.status }}</ion-badge>
   </div>
 
   <div class="actions">
     <ion-button
+      class="action action-inspect"
       fill="clear"
       color="success"
-      size="large"
       [disabled]="p.status === 'INSPECTED'"
       [attr.aria-label]="'Marcar ' + p.trackingCode + ' como inspeccionado'"
       (click)="inspect()"
@@ -25,9 +28,9 @@
       <ion-icon slot="icon-only" name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
     </ion-button>
     <ion-button
+      class="action action-reject"
       fill="clear"
       color="danger"
-      size="large"
       [disabled]="p.status === 'REJECTED'"
       [attr.aria-label]="'Marcar ' + p.trackingCode + ' como rechazado'"
       (click)="reject()"
