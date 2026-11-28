@@ -12,7 +12,6 @@ ion-title {
   border-radius: var(--radius-pill);
   color: var(--color-ink);
   font-size: var(--text-sm);
-  --highlight-color-focused: var(--color-focus);
 }
 
 .search-toolbar {
@@ -27,7 +26,6 @@ ion-title {
   --placeholder-color: var(--color-muted);
   --placeholder-opacity: 1;
   --icon-color: var(--color-muted);
-  --clear-button-color: var(--color-ink-2);
   --border-radius: var(--radius-control);
   --box-shadow: none;
   max-width: var(--container);
