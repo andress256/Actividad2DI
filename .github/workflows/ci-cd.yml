@@ -17,9 +17,9 @@ jobs:
     name: Lint, tests y build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -40,7 +40,7 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:e2e
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: www
           path: www
@@ -68,9 +68,9 @@ jobs:
       AWS_ENDPOINT_URL: http://localhost:4566
       S3_BUCKET: logitrack-express
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: www
           path: www
