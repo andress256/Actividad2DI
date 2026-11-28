@@ -5,6 +5,7 @@
       slot="end"
       class="priority-select"
       interface="popover"
+      aria-label="Filtrar por prioridad"
       [value]="priorityFilter()"
       (ionChange)="onPriorityChange($event.detail.value)"
     >
@@ -15,7 +16,11 @@
     </ion-select>
   </ion-toolbar>
   <ion-toolbar>
-    <ion-searchbar placeholder="Buscar LTK-XXXX-ES" (ionInput)="onSearch($event)"></ion-searchbar>
+    <ion-searchbar
+      placeholder="Buscar LTK-XXXX-ES"
+      aria-label="Buscar paquete por código de seguimiento"
+      (ionInput)="onSearch($event)"
+    ></ion-searchbar>
   </ion-toolbar>
 </ion-header>
 

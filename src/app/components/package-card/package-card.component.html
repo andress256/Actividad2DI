@@ -14,11 +14,25 @@
   </div>
 
   <div class="actions">
-    <ion-button fill="clear" color="success" [disabled]="p.status === 'INSPECTED'" (click)="inspect()">
-      <ion-icon slot="icon-only" name="checkmark-circle-outline"></ion-icon>
+    <ion-button
+      fill="clear"
+      color="success"
+      size="large"
+      [disabled]="p.status === 'INSPECTED'"
+      [attr.aria-label]="'Marcar ' + p.trackingCode + ' como inspeccionado'"
+      (click)="inspect()"
+    >
+      <ion-icon slot="icon-only" name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
     </ion-button>
-    <ion-button fill="clear" color="danger" [disabled]="p.status === 'REJECTED'" (click)="reject()">
-      <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+    <ion-button
+      fill="clear"
+      color="danger"
+      size="large"
+      [disabled]="p.status === 'REJECTED'"
+      [attr.aria-label]="'Marcar ' + p.trackingCode + ' como rechazado'"
+      (click)="reject()"
+    >
+      <ion-icon slot="icon-only" name="close-circle-outline" aria-hidden="true"></ion-icon>
     </ion-button>
   </div>
 </div>
