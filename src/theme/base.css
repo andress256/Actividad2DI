@@ -1,10 +1,4 @@
-﻿/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · redesign: full · idea: "una cola de trabajo tranquila: el estado de cada paquete se lee de un vistazo y nada más grita" · vibe: "tranquila, legible, grafito, sin ruido"
- * paper: oklch(19% 0.012 250) · accent: oklch(80% 0.075 190) · display: system-ui · body: system-ui
- * nav: kept (ion-toolbar con título y filtro, ion-searchbar) · signature: la cola de paquetes con la barra de estado a la izquierda · states: full, empty (búsqueda y prioridad)
- * axes: dark/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, la fuente del sistema es deliberada (app sin red en nave, cero descargas) */
-/* Hallmark · reworded "{{hub}} · {{peso}} kg" to hub, peso y hora en columnas separadas · 63 names it */
-/* Hallmark · reworded "CRITICAL/STANDARD/LOW" to "Crítica/Estándar/Baja" · coinciden con el filtro de la barra superior */
+/* Reglas base del sistema de diseño: overflow, foco visible, tipografía y movimiento reducido. */
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
