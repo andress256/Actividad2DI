@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import type { SearchbarCustomEvent } from '@ionic/angular';
 import {
   IonContent,
@@ -34,6 +35,7 @@ const STATUS_TEXT: Readonly<Record<PackageStatus, string>> = {
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   imports: [
+    FormsModule,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -79,10 +81,6 @@ export class HomePage {
   /** El debounce lo aplica ion-searchbar ([debounce]="300"): ionInput llega ya espaciado. */
   onSearch(event: SearchbarCustomEvent): void {
     this.searchTerm.set((event.detail.value ?? '').trim().toUpperCase());
-  }
-
-  onPriorityChange(value: PriorityFilter): void {
-    this.priorityFilter.set(value);
   }
 
   onStatusChange(change: PackageStatusChange): void {

@@ -32,6 +32,19 @@ describe('HomePage', () => {
     expect(component.filteredPackages().every((p) => p.priority === 'CRITICAL')).toBe(true);
   });
 
+  it('enlaza en los dos sentidos el selector de prioridad con [(ngModel)]', async () => {
+    const select = (fixture.nativeElement as HTMLElement).querySelector('ion-select')!;
+
+    component.priorityFilter.set('LOW');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(select.value).toBe('LOW');
+
+    select.value = 'CRITICAL';
+    select.dispatchEvent(new CustomEvent('ionChange', { detail: { value: 'CRITICAL' } }));
+    expect(component.priorityFilter()).toBe('CRITICAL');
+  });
+
   it('actualiza el estado al recibir statusChange del hijo', () => {
     const first = component.filteredPackages()[0];
     component.onStatusChange({ id: first.id, newStatus: 'REJECTED' });

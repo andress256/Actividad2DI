@@ -6,8 +6,7 @@
       class="priority-select"
       interface="popover"
       aria-label="Filtrar por prioridad"
-      [value]="priorityFilter()"
-      (ionChange)="onPriorityChange($event.detail.value)"
+      [(ngModel)]="priorityFilter"
     >
       <ion-select-option value="ALL">Todas</ion-select-option>
       <ion-select-option value="CRITICAL">Crítica</ion-select-option>
